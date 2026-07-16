@@ -32,7 +32,6 @@ const menuItems = [
         { id: 'stats', label: 'Statistique générale', icon: IconStats},
         { id: 'dossier', label: 'Gestion de dossier', icon: Dossier },
         { id: 'rdv', label: 'Gestion de rendez-vous', icon: RendezVousIcon },
-        { id: 'attribution', label: 'Attribution au médecin', icon: DoctorIcon },
         { id: 'medecins', label: 'Gestion des médecins', icon: DoctorIcon },
         { id: 'suivi', label: 'Suivi du flux des patients', icon: PatientIcon }
 ]
