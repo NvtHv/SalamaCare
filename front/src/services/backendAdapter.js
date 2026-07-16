@@ -5,7 +5,7 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
 // Fonction de base
 export const fetchFromBackend = async(url) => {
     const token = getToken()
-    console.log("TOKEN ENVOYE API :", token)
+    // console.log("TOKEN ENVOYE API :", token)
 
     const headers = {
         "Content-Type": "application/json"
