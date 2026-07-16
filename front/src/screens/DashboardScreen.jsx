@@ -61,13 +61,25 @@ export default function DashboardScreen() {
         <div style={styles.safe}>
             <div style={styles.header}>
                 <div style={styles.headerTop}>
-                    <h1 style={styles.logoText}>✚ SALAMACARE</h1>
+                <h1 style={styles.logoText}>✚ SALAMACARE</h1>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <Avatar
                         initiales={nomMedecin.slice(0, 2).toUpperCase()}
                         size={36}
                         bgColor={COLORS.primaryMid}
                     />
+                    <button
+                        className="touchable"
+                        onClick={() => {
+                            localStorage.clear()
+                            navigate('/login')
+                        }}
+                        style={styles.logoutBtn}
+                    >
+                        ⏻
+                    </button>
                 </div>
+            </div>
                 <div style={styles.greeting}>Bonjour, Dr. {nomMedecin.replace(".", "  ")}</div>
                 <div style={styles.headerSub}>
                     {today} · {patientsAujourdhui.length} patient{patientsAujourdhui.length > 1 ? 's' : ''} aujourd'hui
@@ -183,4 +195,5 @@ const styles = {
     quickItem:   { width: '30%', borderRadius: RADIUS.lg, padding: SPACING.md, display: 'flex', flexDirection: 'column', alignItems: 'center', border: `0.5px solid ${COLORS.border}` },
     quickIcon:   { fontSize: 22, marginBottom: 6 },
     quickLabel:  { fontSize: FONTS.xs, fontWeight: 600, color: COLORS.textPrimary, textAlign: 'center' },
+    logoutBtn: { background: 'none', border: 'none', color: COLORS.white, fontSize: 18, cursor: 'pointer', padding: 4 },
 }
