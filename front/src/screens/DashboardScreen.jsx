@@ -60,7 +60,7 @@ export default function DashboardScreen() {
     return (
         <div style={styles.safe}>
             <div style={styles.header}>
-                <div style={styles.headerTop}>
+            <div style={styles.headerTop}>
                 <h1 style={styles.logoText}>✚ SALAMACARE</h1>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <Avatar
@@ -76,7 +76,7 @@ export default function DashboardScreen() {
                         }}
                         style={styles.logoutBtn}
                     >
-                        ⏻
+                        Déconnexion
                     </button>
                 </div>
             </div>
@@ -195,5 +195,5 @@ const styles = {
     quickItem:   { width: '30%', borderRadius: RADIUS.lg, padding: SPACING.md, display: 'flex', flexDirection: 'column', alignItems: 'center', border: `0.5px solid ${COLORS.border}` },
     quickIcon:   { fontSize: 22, marginBottom: 6 },
     quickLabel:  { fontSize: FONTS.xs, fontWeight: 600, color: COLORS.textPrimary, textAlign: 'center' },
-    logoutBtn: { background: 'none', border: 'none', color: COLORS.white, fontSize: 18, cursor: 'pointer', padding: 4 },
+    logoutBtn: { background: 'none', border: `1px solid ${COLORS.primaryAccent}`, borderRadius: RADIUS.md, color: COLORS.white, fontSize: FONTS.l, fontWeight: 600, cursor: 'pointer', padding: '6px 12px' },
 }

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import '../styles/css/gestion-rdv.css'
-import { createAppointmentInBackend } from '../services/backendAdapter'
 
 const IconRendezVous = <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
   <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}>
@@ -11,6 +10,7 @@ const IconRendezVous = <svg xmlns="http://www.w3.org/2000/svg" width="1em" heigh
 
 export default function GestionRdv({
   rendezVous = [],
+  onAjouterRendezVous, // 👈 AJOUT DE LA PROP
   onAnnulerRdv,
   onReporterRdv,
   onModifierRdv,
@@ -55,51 +55,51 @@ export default function GestionRdv({
   }
 
   const getPatientName = (patientId) => {
-  console.log("🔍 RECHERCHE PATIENT");
-  console.log("PatientId du RDV :", patientId);
-  console.log("Type PatientId :", typeof patientId);
-  console.log("Dossiers disponibles :", dossiers);
+    console.log("🔍 RECHERCHE PATIENT")
+    console.log("PatientId du RDV :", patientId)
+    console.log("Type PatientId :", typeof patientId)
+    console.log("Dossiers disponibles :", dossiers)
 
-  const patient = dossiers.find(d => {
-    const dossierPatientId =
-      d.patientId ||
-      d.patient_id ||
-      d.id;
+    const patient = dossiers.find(d => {
+      const dossierPatientId =
+        d.patientId ||
+        d.patient_id ||
+        d.id
 
-    console.log("Comparaison :", {
-      dossierPatientId,
-      typeDossierId: typeof dossierPatientId,
-      patientId,
-      typePatientId: typeof patientId,
-      egal: String(dossierPatientId) === String(patientId)
-    });
+      console.log("Comparaison :", {
+        dossierPatientId,
+        typeDossierId: typeof dossierPatientId,
+        patientId,
+        typePatientId: typeof patientId,
+        egal: String(dossierPatientId) === String(patientId)
+      })
 
-    return String(dossierPatientId) === String(patientId);
-  });
+      return String(dossierPatientId) === String(patientId)
+    })
 
-  console.log("✅ PATIENT TROUVÉ :", patient);
+    console.log("✅ PATIENT TROUVÉ :", patient)
 
-  return patient
-    ? (
-        patient.nomPatient ||
-        patient.username ||
-        patient.nom ||
-        patient.email ||
-        "Patient"
-      )
-    : "Patient inconnu";
-};
+    return patient
+      ? (
+          patient.nomPatient ||
+          patient.username ||
+          patient.nom ||
+          patient.email ||
+          "Patient"
+        )
+      : "Patient inconnu"
+  }
 
   const getMedecinName = (medecinId) => {
-  const medecin = medecins.find(
-    m => String(m.id) === String(medecinId)
-  )
+    const medecin = medecins.find(
+      m => String(m.id) === String(medecinId)
+    )
 
-  return medecin
-    ? `${medecin.prenom || ''} ${medecin.nom || ''}`.trim() ||
-      medecin.username
-    : 'Médecin non attribué'
-}
+    return medecin
+      ? `${medecin.prenom || ''} ${medecin.nom || ''}`.trim() ||
+        medecin.username
+      : 'Médecin non attribué'
+  }
 
   const specialtyOptions = Array.from(new Set(medecins.map((medecin) => medecin.specialite).filter(Boolean)))
 
@@ -160,10 +160,10 @@ export default function GestionRdv({
     event.preventDefault()
 
     console.log({
- patientId: formData.patientId,
- medecinId: formData.medecinId,
- dateHeure: formData.dateHeure
-})
+      patientId: formData.patientId,
+      medecinId: formData.medecinId,
+      dateHeure: formData.dateHeure
+    })
     
     console.log("====== SUBMIT RDV CLIQUE ======")
     console.log("FORM DATA :", formData)
@@ -182,7 +182,7 @@ export default function GestionRdv({
       )
 
       if (!selectedDoctor || !hasAvailableDoctor) {
-        setFormError('Aucun médecin disponible n’est actuellement disponible pour cette spécialité.')
+        setFormError('Aucun médecin disponible n\'est actuellement disponible pour cette spécialité.')
         return
       }
 
@@ -190,44 +190,30 @@ export default function GestionRdv({
     }
 
     if (typeModal === 'nouveau') {
-      try {
-        console.log("ENVOI API...")
-        
-        const response = await createAppointmentInBackend({
-
+      // 👇 UTILISER LA FONCTION DU PARENT
+      const newRdv = {
         patientId: formData.patientId,
-
         medecinId: formData.medecinId,
-
         dateHeure: formData.dateHeure,
-
+        duree: Number(formData.duree),
+        statut: 'planifié',
         motif: formData.motif,
-
         lieu: formData.lieu,
-
-        duree: formData.duree,
-
         notes: formData.notes
+      }
 
-})
-
-        console.log("REPONSE API :", response)
-        console.log("RDV créé backend :", response)
-
-        const newRdv = {
-          ...response,
-          id: response.id || `rdv_${Date.now()}`,
-          patientId: formData.patientId,
-          medecinId: formData.medecinId,
-          dateHeure: formData.dateHeure,
-          duree: Number(formData.duree),
-          statut: "planifié",
-          motif: formData.motif,
-          lieu: formData.lieu,
-          notes: formData.notes
-        }
+      try {
+        // 👇 APPELER LA FONCTION DU PARENT QUI GÈRE L'API ET LE STATE
+        await onAjouterRendezVous?.(newRdv)
         
-        setRdvSelectionne(newRdv)
+        // Sélectionner le nouveau RDV pour afficher ses détails
+        // Note : comme on ne connaît pas encore l'ID retourné par l'API,
+        // on utilise l'ID local généré par le parent
+        setRdvSelectionne({
+          ...newRdv,
+          id: `rdv_${Date.now()}`
+        })
+        
         setAfficherModal(false)
       } catch (error) {
         console.error("Erreur création RDV :", error)
@@ -554,7 +540,7 @@ export default function GestionRdv({
                   </div>
                   {formData.specialite && availableMedecinsForSelection.length === 0 && (
                     <p style={{ marginTop: '-0.25rem', color: '#dc2626', fontSize: '0.9rem' }}>
-                      Aucun médecin disponible n’est actuellement disponible pour cette spécialité.
+                      Aucun médecin disponible n'est actuellement disponible pour cette spécialité.
                     </p>
                   )}
                   <div className='form-group'>

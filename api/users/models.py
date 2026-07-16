@@ -5,16 +5,16 @@ from django.db import models
 class User(AbstractUser):
     class Role(models.TextChoices):
         RESPONSABLE = "responsable", "Responsable"
-        MEDECIN     = "medecin",     "Médecin"
-        PATIENT     = "patient",     "Patient"
+        MEDECIN = "medecin", "Médecin"
+        PATIENT = "patient", "Patient"
 
     role = models.CharField(
         max_length=20,
         choices=Role.choices,
         default=Role.PATIENT
     )
-    
-    email = models.EmailField(unique=True)
+
+    email = models.EmailField(unique=True, max_length=191)
 
     def __str__(self):
         return f"{self.username} ({self.role})"
